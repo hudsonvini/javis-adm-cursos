@@ -1,0 +1,19 @@
+# Segredos / configuração local (config.php do Moodle — NÃO o config.php do tema)
+.env
+*.local.php
+/config.php
+
+# Screenshots e artefatos de teste (não versionar) — exceto o preview do tema
+*.png
+!theme/javis/pix/screenshot.png
+
+# CSS/JS compilado e source maps
+*.map
+theme/*/style/*.css
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

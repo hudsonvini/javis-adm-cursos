@@ -1,0 +1,126 @@
+// ============================================================================
+//  JAVIS GAME ACADEMY — Pre-SCSS (injected BEFORE Bootstrap/Moodle)
+// ----------------------------------------------------------------------------
+//  Everything here is declared with `!default` on purpose:
+//   - an admin-set $primary (brandcolor) is prepended earlier WITHOUT !default,
+//     so it still wins;
+//   - the Boost preset (default.scss) is appended later, also with !default,
+//     so it NEVER overrides our brand values.
+//  The $javis-* palette variables stay in scope and are reused in post.scss.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+//  Self-hosted fonts — Moodle resolves [[font:theme_javis|file]] via font.php
+//  (correct cache/rev handling; do NOT use ../fonts or pluginfile here).
+// ----------------------------------------------------------------------------
+@font-face {
+    font-family: "Bai Jamjuree";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('[[font:theme_javis|BaiJamjuree-Regular.woff2]]') format('woff2');
+}
+@font-face {
+    font-family: "Bai Jamjuree";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('[[font:theme_javis|BaiJamjuree-Medium.woff2]]') format('woff2');
+}
+@font-face {
+    font-family: "Bai Jamjuree";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('[[font:theme_javis|BaiJamjuree-SemiBold.woff2]]') format('woff2');
+}
+@font-face {
+    font-family: "Bai Jamjuree";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('[[font:theme_javis|BaiJamjuree-Bold.woff2]]') format('woff2');
+}
+@font-face {
+    font-family: "Syne";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('[[font:theme_javis|Syne-Bold.woff2]]') format('woff2');
+}
+@font-face {
+    font-family: "Syne";
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('[[font:theme_javis|Syne-ExtraBold.woff2]]') format('woff2');
+}
+
+// ----------------------------------------------------------------------------
+//  Javis palette (source of truth — reused across pre.scss and post.scss).
+// ----------------------------------------------------------------------------
+$javis-gold:         #f4d03f !default; // primary / CTAs / active
+$javis-gold-variant: #f1ca26 !default; // bold variant, borders
+$javis-gold-dark:    #e0b31a !default; // subtle borders / hover
+$javis-purple:       #7f3dff !default; // identity accent (teacher cards)
+$javis-purple-deep:  #2a0d57 !default; // deep gradient
+$javis-magenta:      #d660ff !default; // decorative / link hover
+$javis-bg-base:      #09030f !default; // body
+$javis-bg-dark:      #05010b !default; // gradient top
+$javis-bg-mid:       #0b0615 !default; // surfaces / gradient center
+$javis-bg-deep:      #08030d !default; // gradient base
+$javis-surface:      #12081e !default; // raised dark surface
+$javis-card-bg:      rgba(26, 22, 29, 0.62) !default;
+$javis-card-border:  #29222f !default;
+$javis-text:         #f4efe9 !default; // body text on dark
+$javis-text-warm:    #fff2df !default; // warm headings
+$javis-text-muted:   rgba(255, 255, 255, 0.62) !default;
+
+// Rainbow signature stripe (used in post.scss).
+$javis-rainbow: linear-gradient(90deg, #00f577 0%, #0084a9 15%, #0038df 34%, #00c5cc 51%, #01c231 69%, #c8d300 86%, #f30200 100%) !default;
+
+// ----------------------------------------------------------------------------
+//  Bootstrap 5 / Boost variable overrides (brand).
+//  Note: $secondary is intentionally NOT changed (keeps neutral grey for
+//  "Cancel"/secondary buttons); purple/magenta are applied selectively in post.
+// ----------------------------------------------------------------------------
+$primary:          $javis-gold !default;
+$body-bg:          $javis-bg-base !default;
+$body-color:       $javis-text !default;
+$headings-color:   #ffffff !default;
+$link-color:       $javis-gold !default;
+$link-hover-color: $javis-magenta !default;
+
+// Typography.
+$font-family-sans-serif: "Bai Jamjuree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$font-family-base:       "Bai Jamjuree", system-ui, sans-serif !default;
+$headings-font-family:   "Syne", "Bai Jamjuree", sans-serif !default;
+$headings-font-weight:   700 !default;  // Syne é display/larga — 700 evita o efeito "gritando"
+$display-font-family:     "Syne", sans-serif !default;
+$display-font-weight:     700 !default;
+$font-weight-bold:        700 !default;
+
+// Tipografia mais contida (Syne ocupa mais espaço que fontes UI comuns).
+$h1-font-size: 1.7rem !default;   // ~27px (era ~2.5rem)
+$h2-font-size: 1.4rem !default;   // ~22px
+$h3-font-size: 1.2rem !default;   // ~19px
+$h4-font-size: 1.05rem !default;
+$h5-font-size: 0.95rem !default;
+$h6-font-size: 0.85rem !default;
+
+// Sharp corners — Javis signature (pills handled separately).
+$border-radius:     0 !default;
+$border-radius-sm:  0 !default;
+$border-radius-lg:  0 !default;
+$border-radius-xl:  0 !default;
+$border-radius-xxl: 0 !default;
+$border-radius-pill: 50rem !default;
+
+// Translucent dark cards.
+$card-bg:           $javis-card-bg !default;
+$card-border-color: $javis-card-border !default;
+$card-cap-bg:       rgba(255, 255, 255, 0.02) !default;
+
+// Active component (selected nav, checks) = gold on black.
+$component-active-bg:    $javis-gold !default;
+$component-active-color: #000000 !default;

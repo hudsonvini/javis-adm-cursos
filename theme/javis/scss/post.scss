@@ -1,0 +1,794 @@
+// ============================================================================
+//  JAVIS GAME ACADEMY — Post-SCSS (injected AFTER Bootstrap/Moodle)
+// ----------------------------------------------------------------------------
+//  The Javis identity layer: atmosphere, rainbow signature, dark surfaces,
+//  translucent cards, typography, motion and dark-mode legibility fixes.
+//  $javis-* variables come from pre.scss (same compilation document).
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+//  1. Atmosphere — depth instead of a flat fill (purple glows + subtle grain).
+// ----------------------------------------------------------------------------
+body {
+    background-color: $javis-bg-base;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% -8%, rgba(147, 88, 255, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 12% 6%, rgba(105, 63, 255, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 88% 2%, rgba(214, 96, 255, 0.07) 0%, transparent 28%);
+    background-attachment: fixed, fixed, fixed, fixed;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 160px 160px, auto, auto, auto;
+    color: $javis-text;
+    font-family: "Bai Jamjuree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#page,
+#page.drawers,
+#page-wrapper {
+    background: transparent;
+}
+
+// ----------------------------------------------------------------------------
+//  2. Typography — Syne display headings, brand-cased page titles.
+// ----------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: "Syne", "Bai Jamjuree", sans-serif;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+// Brand-cased page title only — kept moderate so Syne does not overwhelm content.
+#page-header .page-header-headings h1,
+.page-context-header .page-header-headings h1 {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.course-content h3.sectionname,
+.coursebox h3 a {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+a {
+    color: $javis-gold;
+}
+a:hover {
+    color: $javis-magenta;
+}
+
+// ----------------------------------------------------------------------------
+//  3. Top navbar — dark glass + animated rainbow signature underline.
+// ----------------------------------------------------------------------------
+.navbar {
+    background-color: rgba(11, 6, 21, 0.92) !important;
+    border-bottom: 1px solid $javis-card-border;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+.navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: $javis-rainbow;
+    background-size: 220% 100%;
+    animation: javis-rainbow-shift 9s linear infinite;
+}
+.navbar,
+.navbar .nav-link,
+.navbar .navbar-nav .nav-link,
+.navbar a:not(.btn),
+.navbar .navbar-brand,
+.navbar i.icon {
+    color: $javis-text-warm;
+}
+.navbar .nav-link:hover,
+.navbar a:not(.btn):hover {
+    color: $javis-gold;
+}
+
+// ----------------------------------------------------------------------------
+//  4. Drawers / course index / blocks — dark surfaces.
+// ----------------------------------------------------------------------------
+.drawer,
+.drawercontent,
+.drawer-left,
+.drawer-right {
+    background-color: $javis-bg-mid;
+    border-color: $javis-card-border;
+    color: $javis-text;
+}
+.courseindex .courseindex-item {
+    color: $javis-text;
+}
+.courseindex .courseindex-item:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.courseindex .courseindex-item.pageitem {
+    background-color: rgba(244, 208, 63, 0.14);
+    border-inline-start: 3px solid $javis-gold;
+}
+
+// Secondary (course) navigation — gold active state.
+.secondary-navigation .nav-tabs .nav-link.active,
+.nav-tabs .nav-link.active,
+.secondary-navigation .more-nav .nav-link.active {
+    color: $javis-gold;
+    border-color: $javis-gold;
+    background: transparent;
+}
+
+// ----------------------------------------------------------------------------
+//  5. Cards — translucent dark glass with gold hover.
+// ----------------------------------------------------------------------------
+.card {
+    background: $javis-card-bg;
+    border: 1px solid $javis-card-border;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card:hover {
+    border-color: $javis-gold;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+}
+.block .card-body,
+.card .card-body {
+    color: $javis-text;
+}
+
+// Course cards in the dashboard / course listing.
+.dashboard-card,
+.coursebox {
+    background: $javis-card-bg;
+    border: 1px solid $javis-card-border;
+}
+.dashboard-card:hover,
+.coursebox:hover {
+    border-color: $javis-gold;
+}
+
+// ----------------------------------------------------------------------------
+//  6. Buttons — gold fill (sharp) + gold outline.
+// ----------------------------------------------------------------------------
+.btn-primary {
+    background-color: $javis-gold;
+    border-color: $javis-gold;
+    color: #000000;
+    font-weight: 700;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: $javis-gold-variant;
+    border-color: $javis-gold-variant;
+    color: #000000;
+}
+.btn-outline-primary {
+    color: $javis-gold;
+    border-color: $javis-gold;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: $javis-gold;
+    border-color: $javis-gold;
+    color: #000000;
+}
+
+// ----------------------------------------------------------------------------
+//  7. Pills, badges & tags.
+// ----------------------------------------------------------------------------
+.badge {
+    border-radius: 50rem;
+    font-weight: 600;
+}
+.badge.bg-primary,
+.badge.badge-primary {
+    background-color: $javis-gold !important;
+    color: #000000;
+}
+.javis-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 28px;
+    padding: 0 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.8rem;
+}
+
+// ----------------------------------------------------------------------------
+//  8. Login page — intensified atmosphere + rainbow top stripe.
+// ----------------------------------------------------------------------------
+body.pagelayout-login::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: $javis-rainbow;
+    background-size: 220% 100%;
+    animation: javis-rainbow-shift 9s linear infinite;
+    z-index: 1080;
+}
+body.pagelayout-login {
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(147, 88, 255, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 80% 90%, rgba(214, 96, 255, 0.12) 0%, transparent 36%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+// The Boost login layout nests: #page (light) > #region-main > .login-container (white).
+// Let the dark body show through #page and turn .login-container into the dark glass card.
+body.pagelayout-login #page {
+    background: transparent !important;
+}
+body.pagelayout-login #region-main {
+    background: transparent !important;
+    border: 0;
+}
+.login-container {
+    background: $javis-card-bg !important;
+    border: 1px solid $javis-card-border;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    color: $javis-text;
+}
+.login-container h1,
+.login-container h2,
+.login-container label,
+.login-container .login-info,
+.login-container a {
+    color: $javis-text;
+}
+.login-container a:hover {
+    color: $javis-gold;
+}
+.login-container .form-control,
+.loginform input.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: $javis-card-border;
+    color: #ffffff;
+}
+
+// ----------------------------------------------------------------------------
+//  9. Footer — rainbow signature edge.
+// ----------------------------------------------------------------------------
+#page-footer {
+    position: relative;
+    border-top: 1px solid $javis-card-border;
+    background-color: $javis-bg-deep;
+}
+#page-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $javis-rainbow;
+}
+
+// ----------------------------------------------------------------------------
+//  10. Dark-mode legibility fixes for inherited Boost components.
+// ----------------------------------------------------------------------------
+.dropdown-menu {
+    background-color: $javis-bg-mid;
+    border-color: $javis-card-border;
+}
+.dropdown-item {
+    color: $javis-text;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: rgba(244, 208, 63, 0.14);
+    color: #ffffff;
+}
+.modal-content,
+.popover {
+    background-color: $javis-bg-mid;
+    color: $javis-text;
+    border-color: $javis-card-border;
+}
+.list-group-item {
+    background-color: transparent;
+    color: $javis-text;
+    border-color: $javis-card-border;
+}
+.table {
+    color: $javis-text;
+    --bs-table-color: #{$javis-text};
+    --bs-table-bg: transparent;
+}
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom-color: $javis-card-border;
+}
+.form-control,
+.form-select,
+.custom-select {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: $javis-card-border;
+    color: $javis-text;
+}
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: $javis-gold;
+    box-shadow: 0 0 0 0.2rem rgba(244, 208, 63, 0.25);
+    color: #ffffff;
+}
+.form-control::placeholder {
+    color: $javis-text-muted;
+}
+
+// ----------------------------------------------------------------------------
+//  11. Reusable teacher-card utility (for Phase 2 teacher profiles).
+// ----------------------------------------------------------------------------
+.javis-teacher-card {
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%);
+    background:
+        radial-gradient(circle at 50% 100%, rgba(102, 31, 157, 0.18), transparent 35%),
+        linear-gradient(#12081eeb 0%, #0b0314fa 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.javis-teacher-card:hover {
+    border-color: $javis-gold-dark;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.30);
+}
+
+// ----------------------------------------------------------------------------
+//  12. Motion — rainbow drift + staggered card reveal (respects reduced-motion).
+// ----------------------------------------------------------------------------
+@keyframes javis-rainbow-shift {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 220% 50%; }
+}
+@keyframes javis-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+.pagelayout-mydashboard [data-region="blocks-column"] .block,
+.pagelayout-mydashboard .dashboard-card {
+    animation: javis-rise 0.5s ease both;
+}
+.pagelayout-mydashboard .dashboard-card:nth-child(2) { animation-delay: 0.06s; }
+.pagelayout-mydashboard .dashboard-card:nth-child(3) { animation-delay: 0.12s; }
+.pagelayout-mydashboard .dashboard-card:nth-child(4) { animation-delay: 0.18s; }
+.pagelayout-mydashboard .dashboard-card:nth-child(5) { animation-delay: 0.24s; }
+
+// ----------------------------------------------------------------------------
+//  13. UX / accessibility polish (ui-ux-pro-max audit).
+//      §1 visible focus, §4 state clarity & dark consistency, §6 weight, §7 press.
+// ----------------------------------------------------------------------------
+
+// §1 focus-states — Boost's focus ring computes to a dim brown (rgb(97,79,6)) on
+// dark; force a high-contrast gold ring on every interactive element.
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible,
+.list-group-item:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid $javis-gold !important;
+    outline-offset: 2px !important;
+}
+.btn:focus,
+.btn:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(244, 208, 63, 0.35) !important;
+}
+
+// §4 dark-mode-pairing — neutral secondary button should be a dark glass surface,
+// not Bootstrap's light grey, so it stays on-brand on the dark theme.
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: $javis-card-border;
+    color: $javis-text;
+}
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+// §7 scale-feedback — subtle press response on buttons and clickable cards.
+.btn:active {
+    transform: scale(0.98);
+}
+a.dashboard-card:active,
+.coursebox:active,
+.card:active {
+    transform: scale(0.995);
+}
+
+// §8 disabled-states — clearly non-interactive.
+.btn:disabled,
+.btn.disabled,
+button:disabled,
+[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+// §6 weight-hierarchy — labels medium, deeper headings a touch lighter than display.
+label {
+    font-weight: 500;
+}
+h4, h5, h6,
+.h4, .h5, .h6 {
+    font-weight: 700;
+}
+
+// cursor-pointer affordance on clickable, non-link controls.
+[role="button"],
+summary,
+label[for],
+.nav-link,
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+// On-brand text selection + tap highlight.
+::selection {
+    background: rgba(244, 208, 63, 0.85);
+    color: #000000;
+}
+html {
+    -webkit-tap-highlight-color: rgba(244, 208, 63, 0.2);
+}
+
+// Dark, branded scrollbars (Firefox + WebKit) instead of bright system bars.
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #2c2536 transparent;
+}
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+::-webkit-scrollbar-track {
+    background: $javis-bg-mid;
+}
+::-webkit-scrollbar-thumb {
+    background: #2c2536;
+    border-radius: 999px;
+    border: 3px solid $javis-bg-mid;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: $javis-gold-dark;
+}
+
+// ----------------------------------------------------------------------------
+//  14. Dark surfaces for inherited white containers (profile, drawers, popovers).
+//      Many core pages render content on a white .main-inner / bg-white drawer;
+//      override them so the dark identity is consistent everywhere.
+// ----------------------------------------------------------------------------
+#region-main,
+.main-inner,
+#topofscroll,
+[role="main"],
+#page-header,
+.page-context-header,
+.header-maxwidth {
+    background-color: transparent !important;
+}
+#region-main {
+    color: $javis-text;
+}
+
+// Block / notification / messaging drawers ship with .bg-white.
+.drawer,
+.drawer.bg-white {
+    background-color: $javis-bg-mid !important;
+    color: $javis-text;
+    border-color: $javis-card-border !important;
+}
+
+// Notification & messaging popovers (the white dropdowns from the bell/chat icons).
+.popover-region-content-container,
+.popover-region-content,
+[data-region="popover-region-container"],
+.popover-region-header-container,
+.popover-region-footer-container,
+.popover-region-notifications,
+.popover-region-messages {
+    background-color: $javis-bg-mid !important;
+    color: $javis-text;
+    border-color: $javis-card-border !important;
+}
+.popover-region .content-item-container:hover,
+.popover-region a.action-icon:hover,
+.popover-region [data-region="all-notifications"] a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+// Right-hand messaging drawer.
+[data-region="right-hand-drawer"],
+.message-app,
+.message-drawer,
+[data-region="message-drawer"] {
+    background-color: $javis-bg-mid !important;
+    color: $javis-text;
+}
+
+// Generic light utility surfaces shouldn't be bright on a dark theme.
+.bg-white,
+.bg-light {
+    background-color: $javis-bg-mid !important;
+}
+
+// Avatar initials placeholder (was light grey).
+.userinitials {
+    background-color: $javis-surface !important;
+    color: $javis-text-warm !important;
+}
+
+// ----------------------------------------------------------------------------
+//  15. Full component sweep — remaining inherited light/clashing surfaces.
+// ----------------------------------------------------------------------------
+
+// Activity header (module intro / description bar) was light grey.
+.activity-header {
+    background-color: transparent !important;
+}
+
+// Native selects and form-select were light grey (#e9ecef).
+select,
+select.select,
+.form-select,
+.custom-select,
+.form-control[multiple] {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: $javis-text !important;
+    border-color: $javis-card-border !important;
+}
+select option,
+.form-select option {
+    background-color: $javis-bg-mid;
+    color: $javis-text;
+}
+// Light arrow for the select so it stays visible on dark.
+.form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23f4efe9' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+
+// Sticky footer holding form buttons (Save/Cancel) was light.
+[data-region="sticky-footer"],
+.stickyfooter,
+#sticky-footer,
+.fixed-bottom {
+    background-color: $javis-bg-mid !important;
+    border-top: 1px solid $javis-card-border !important;
+}
+
+// Alerts — dark translucent body + semantic accent border + light text.
+.alert {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: $javis-card-border;
+    color: $javis-text;
+}
+.alert-info {
+    background-color: rgba(0, 194, 255, 0.08);
+    border-color: rgba(0, 194, 255, 0.35);
+    border-left: 3px solid #00c2ff;
+}
+.alert-success {
+    background-color: rgba(0, 255, 132, 0.08);
+    border-color: rgba(0, 255, 132, 0.32);
+    border-left: 3px solid #00ff84;
+}
+.alert-warning {
+    background-color: rgba(244, 208, 63, 0.10);
+    border-color: rgba(244, 208, 63, 0.35);
+    border-left: 3px solid $javis-gold;
+}
+.alert-danger {
+    background-color: rgba(255, 43, 43, 0.10);
+    border-color: rgba(255, 43, 43, 0.35);
+    border-left: 3px solid #ff2b2b;
+}
+.alert-secondary {
+    background-color: rgba(127, 61, 255, 0.10);
+    border-color: rgba(127, 61, 255, 0.35);
+    border-left: 3px solid $javis-purple;
+}
+.alert .alert-link {
+    color: $javis-gold;
+    text-decoration: underline;
+}
+
+// Badges on the gold/light backgrounds need dark text for contrast.
+.badge.bg-primary,
+.badge.badge-primary,
+.badge.text-bg-primary,
+.text-bg-primary,
+.badge.bg-warning,
+.badge.text-bg-warning,
+.badge.bg-info,
+.badge.bg-light {
+    color: #000000 !important;
+}
+.badge.bg-primary,
+.badge.text-bg-primary {
+    background-color: $javis-gold !important;
+}
+
+// Muted text was too dim on dark — lift to a readable grey (≈7:1).
+.text-muted,
+small.text-muted,
+.dimmed_text,
+.dashboard-card .text-muted {
+    color: rgba(255, 255, 255, 0.62) !important;
+}
+
+// Active primary navigation item → gold (clear "you are here").
+.navbar .nav-link.active,
+.primary-navigation .nav-link.active,
+.moremenu .nav-link.active,
+.navbar .navbar-nav .active > .nav-link {
+    color: $javis-gold !important;
+}
+
+// Course section names stay bright.
+.course-content .sectionname,
+.section .sectionname,
+.sectionname a {
+    color: $javis-text-warm !important;
+}
+
+// Pagination.
+.page-link {
+    background-color: transparent;
+    color: $javis-text;
+    border-color: $javis-card-border;
+}
+.page-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: $javis-gold;
+}
+.page-item.active .page-link {
+    background-color: $javis-gold;
+    border-color: $javis-gold;
+    color: #000000;
+}
+.page-item.disabled .page-link {
+    background-color: transparent;
+    color: $javis-text-muted;
+    border-color: $javis-card-border;
+}
+
+// Misc inherited surfaces.
+.breadcrumb {
+    background-color: transparent;
+}
+.tooltip-inner {
+    background-color: $javis-bg-mid;
+    color: $javis-text;
+    border: 1px solid $javis-card-border;
+}
+.card-footer,
+.card-header {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: $javis-card-border;
+}
+.bg-body,
+.bg-body-tertiary,
+.bg-body-secondary {
+    background-color: $javis-bg-mid !important;
+}
+
+// TinyMCE editor stays light (by design) but gets a dark border to integrate.
+.tox.tox-tinymce {
+    border-color: $javis-card-border !important;
+    border-radius: 0;
+}
+
+// ----------------------------------------------------------------------------
+//  16. Tables — core .generaltable, plugin tables (attendance, gradebook).
+//      Many report/list tables (incl. third-party) ship with white headers and
+//      light zebra striping; normalise them to the dark theme.
+// ----------------------------------------------------------------------------
+.generaltable,
+.table,
+table.flexible,
+.gradestable,
+.attwidth,
+.attlist,
+.user-grade {
+    color: $javis-text;
+    --bs-table-bg: transparent;
+    --bs-table-color: #{$javis-text};
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: #{$javis-text};
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: #{$javis-text};
+    --bs-table-border-color: #{$javis-card-border};
+    --bs-table-accent-bg: transparent;
+}
+.generaltable th,
+.generaltable td,
+.table th,
+.table td,
+.gradestable th,
+.gradestable td,
+table.flexible th,
+table.flexible td,
+.attwidth th,
+.attwidth td {
+    background-color: transparent !important;
+    color: $javis-text;
+    border-color: $javis-card-border !important;
+}
+.generaltable thead th,
+.table thead th,
+.gradestable thead th,
+table.flexible thead th,
+th.header,
+.generaltable th.header,
+.gradestable .heading {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: $javis-text-warm !important;
+}
+.generaltable tbody tr:hover td,
+.table-hover tbody tr:hover td,
+.gradestable tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+// Table rows themselves can carry a light background (zebra) — clear them.
+.generaltable tr,
+.table tr,
+table.flexible tr,
+.attwidth tr,
+.attendancetable tr {
+    background-color: transparent !important;
+}
+// Belt-and-braces for the Attendance plugin pages (its own stylesheet sets
+// white headers and #f7f7f7 rows on plain tables without theme classes).
+body[class*="path-mod-attendance"] table tr,
+body[class*="path-mod-attendance"] table td,
+body[class*="path-mod-attendance"] table th {
+    background-color: transparent !important;
+    color: $javis-text;
+    border-color: $javis-card-border !important;
+}
+body[class*="path-mod-attendance"] table thead th,
+body[class*="path-mod-attendance"] th.header {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: $javis-text-warm !important;
+}
+.attendancetable td,
+.takelist td,
+.statuscol,
+.controls {
+    background-color: transparent !important;
+    color: $javis-text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
